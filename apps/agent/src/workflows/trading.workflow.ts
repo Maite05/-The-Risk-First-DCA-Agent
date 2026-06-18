@@ -1,6 +1,6 @@
 import { fetchFearAndGreed, fetchTokenPriceChanges } from '../services/cmc.service';
-import { twakService } from '../services/twak.service'; // (or twapService?)
-import { sizingEngine } from '../engines/sizing.engine';
+import { registerForCompetition } from '../services/twak.service'; // (or twapService?)
+import { SizingEngine } from '../engines/sizing.engine';
 import { TokenSelectionEngine } from '../engines/token-selection.engine';
 import { buildTradePlan } from '../utils/trade-planner';
 import { guardrails } from '../guardrails';
@@ -16,7 +16,7 @@ export async function executeTradingCycle() {
     await fetchTokenPriceChanges();
 
   const allocation =
-    sizingEngine.calculateAllocation(
+    new SizingEngine().calculate(
       sentiment.score,
       portfolio.availableCapital()
     );
@@ -44,7 +44,7 @@ export async function executeTradingCycle() {
   }
 
   const tx =
-    await twakService.execute(
+    await registerForCompetition(
       tradePlan
     );
 
