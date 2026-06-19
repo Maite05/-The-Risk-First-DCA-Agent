@@ -1,12 +1,24 @@
+import { SIZING_BANDS, SizingBand } from '../config/constants.js';
+
+export interface SizingResult {
+  band: SizingBand;
+  allocationUSD: number;
+}
+
+/**
+ * SIZING ENGINE
+ * Maps the current Fear & Greed score to a SIZING_BANDS row, then
+ * converts the band's fraction into a dollar amount of available capital.
+ */
 export class SizingEngine {
-  calculate(score: number, capital: number): number {
-    let percentage = 0.01;
+  calculate(score: number, capital: number): SizingResult {
+    const band =
+      SIZING_BANDS.find((b) => score >= b.min && score <= b.max) ??
+      SIZING_BANDS[SIZING_BANDS.length - 1];
 
-    if (score <= 20) percentage = 0.10;
-    else if (score <= 40) percentage = 0.07;
-    else if (score <= 60) percentage = 0.04;
-    else if (score <= 80) percentage = 0.02;
-
-    return capital * percentage;
+    return {
+      band,
+      allocationUSD: capital * band.fraction,
+    };
   }
 }

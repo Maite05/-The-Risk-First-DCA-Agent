@@ -1,7 +1,7 @@
-import { TOKEN_ALLOWLIST } from "../config/allowlist";
+import { ALLOWED_SYMBOLS } from "../config/allowlist.js";
 
 export class AllowlistGuard {
   validate(symbol: string): boolean {
-    return TOKEN_ALLOWLIST.includes(symbol);
+    return ALLOWED_SYMBOLS.has(symbol);
   }
 }

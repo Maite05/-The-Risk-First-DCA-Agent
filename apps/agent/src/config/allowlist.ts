@@ -74,12 +74,11 @@ export const TOKEN_ALLOWLIST: Token[] = [
     decimals: 18,
   },
   {
-    symbol: 'DAI',
-    name: 'Dai Stablecoin (BEP-20)',
-    bscAddress: '0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3',
-    cmcId: 4943,
+    symbol: 'BNB',
+    name: 'BNB (native / wrapped BEP-20)',
+    bscAddress: '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c', // WBNB
+    cmcId: 1839,
     decimals: 18,
-    isStable: true,
   },
 ];
 
