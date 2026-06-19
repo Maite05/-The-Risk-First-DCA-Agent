@@ -133,7 +133,7 @@ export async function fetchPortfolioUSDValue(holdings: Holding[]): Promise<numbe
  
     if (!entry) {
       // Stablecoins at 1:1 if CMC doesn't return them
-      if (holding.symbol === 'USDT' || holding.symbol === 'DAI' || holding.symbol === 'USDC') {
+      if (holding.symbol === 'USDT' || holding.symbol === 'USDC') {
         totalUSD += holding.amount;
       }
       continue;
