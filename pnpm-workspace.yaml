@@ -1,0 +1,9 @@
+packages:
+  - apps/agent
+  - apps/dashboard
+  - apps/packages/*
+
+allowBuilds:
+  esbuild: true
+  '@prisma/engines': true
+  prisma: true
