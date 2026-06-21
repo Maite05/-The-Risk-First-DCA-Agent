@@ -8,6 +8,7 @@
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
     "register": "tsx src/scripts/register.ts",
+    "seed:demo": "tsx src/scripts/seed-demo.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
