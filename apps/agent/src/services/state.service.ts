@@ -11,7 +11,7 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { LOGS_DIR } from '../config/constants.js';
-import type { DailyDrawdownState } from '../models/portfolio.js';
+import type { DailyDrawdownState, Portfolio } from '../models/portfolio.js';
 import type { TradeResult } from '../models/trade.js';
 import type { FearGreedResult } from './cmc.service.js';
 
@@ -19,6 +19,7 @@ const DRAWDOWN_STATE_FILE = join(LOGS_DIR, 'guardrail-state.json');
 const TRADES_FILE = join(LOGS_DIR, 'trades.json');
 const FEAR_GREED_HISTORY_FILE = join(LOGS_DIR, 'fear-greed-history.json');
 const AGENT_STATE_FILE = join(LOGS_DIR, 'agent-state.json');
+const DEMO_PORTFOLIO_FILE = join(LOGS_DIR, 'demo-portfolio.json');
 
 const MAX_TRADES_KEPT = 500;
 const MAX_FG_HISTORY_KEPT = 500;
@@ -128,4 +129,14 @@ export function updateAgentState(patch: Partial<AgentState>): AgentState {
   const next = { ...getAgentState(), ...patch };
   writeJson(AGENT_STATE_FILE, next);
   return next;
+}
+
+// Demo portfolio (used only when DEMO_MODE=true, in place of a live TWAK lookup)
+
+export function getDemoPortfolio(): Portfolio | null {
+  return readJson<Portfolio | null>(DEMO_PORTFOLIO_FILE, null);
+}
+
+export function saveDemoPortfolio(portfolio: Portfolio): void {
+  writeJson(DEMO_PORTFOLIO_FILE, portfolio);
 }

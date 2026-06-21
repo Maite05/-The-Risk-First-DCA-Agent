@@ -19,10 +19,12 @@ import {
   getFearGreedHistory,
   getTrades,
   getTradeById,
+  getDemoPortfolio,
 } from '../services/state.service.js';
 
 const pnlEngine = new PnlEngine();
 const PROCESS_STARTED_AT = Date.now();
+const DEMO_MODE = process.env.DEMO_MODE === 'true';
 
 export function createHttpServer() {
   const app = express();
@@ -67,6 +69,10 @@ export function createHttpServer() {
   });
 
   app.get('/api/portfolio', async (_req, res, next) => {
+    if (DEMO_MODE) {
+      res.json(getDemoPortfolio());
+      return;
+    }
     try {
       const holdings = await getWalletHoldings();
       const totalUSD = await fetchPortfolioUSDValue(holdings);
@@ -126,6 +132,9 @@ export function createHttpServer() {
 }
 
 async function safePortfolioValue(): Promise<number> {
+  if (DEMO_MODE) {
+    return getDemoPortfolio()?.totalUSD ?? 0;
+  }
   try {
     const holdings = await getWalletHoldings();
     return await fetchPortfolioUSDValue(holdings);

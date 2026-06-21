@@ -1,0 +1,5 @@
+{
+  "installCommand": "pnpm install --filter dashboard...",
+  "buildCommand": "pnpm --filter dashboard run build",
+  "outputDirectory": "apps/dashboard/dist"
+}

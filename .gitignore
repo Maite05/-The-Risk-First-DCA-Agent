@@ -6,3 +6,5 @@ logs/
 .env.local
 .env.production
 .env.development
+.claude
+.vercel
